@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="DOOMSVOLT — Move ideas forward. Fitness, technology, sports and current updates.">
+<title>DOOMSVOLT — Move Ideas Forward</title>
+<style>
+:root{--black:#050505;--white:#f6f6f4;--grey:#a7a7a7;--line:#343434;--panel:#101010;--max:1420px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 56px));margin:auto}
+header{height:78px;position:sticky;top:0;z-index:20;background:rgba(5,5,5,.93);backdrop-filter:blur(12px);border-bottom:1px solid #252525}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:900;font-style:italic;letter-spacing:.08em;font-size:23px;white-space:nowrap}
+.mark{width:43px;height:43px;display:block}
+.navlinks{display:flex;gap:34px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#d0d0d0}
+.navlinks a{padding:29px 0;border-bottom:2px solid transparent}.navlinks a:hover{border-color:#fff;color:#fff}
+.pill{border:1px solid #ddd;border-radius:30px;padding:12px 20px;font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.06em;transition:.2s}
+.pill:hover,.button:hover{background:#aaa;color:#000;border-color:#aaa}
+.menu{display:none;color:#fff;background:none;border:1px solid #555;border-radius:4px;padding:9px 12px}
+.hero{min-height:640px;position:relative;overflow:hidden;border-bottom:1px solid #282828;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;width:650px;height:650px;right:4%;top:-15px;border-radius:50%;border:1px solid #333;box-shadow:0 0 0 85px rgba(255,255,255,.012),0 0 0 86px #242424,0 0 0 165px rgba(255,255,255,.008),0 0 0 166px #1b1b1b}
+.hero:after{content:"";position:absolute;width:690px;height:180px;border:1px solid #888;border-radius:50%;right:3%;top:220px;transform:rotate(-22deg);opacity:.7}
+.hero-inner{position:relative;z-index:2;padding:90px 0 64px;max-width:740px}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#aaa}
+.hero h1{font-size:clamp(54px,8.4vw,112px);line-height:.88;letter-spacing:-.065em;margin:22px 0 20px;font-weight:900;font-style:italic;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero .topics{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.hero p{font-size:15px;line-height:1.6;color:#c3c3c3;max-width:430px;margin:22px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.button{display:inline-flex;align-items:center;gap:12px;padding:13px 21px;border:1px solid #eee;border-radius:30px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;transition:.2s}
+.button.light{background:#f5f5f2;color:#080808}
+.hero-watermark{position:absolute;z-index:1;right:15%;top:85px;width:min(33vw,440px);opacity:.16}
+.side-note{position:absolute;left:18px;top:135px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.18em;color:#999}
+section{padding:88px 0;border-bottom:1px solid #252525}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-2px;position:relative;z-index:4}
+.category{min-height:165px;border:1px solid #555;border-radius:12px;padding:22px;background:linear-gradient(120deg,#171717,#080808);display:flex;flex-direction:column;justify-content:space-between;transition:.22s}
+.category:hover{border-color:#eee;transform:translateY(-4px)}
+.cat-icon{font-size:25px;color:#fff}.category h3{font-size:19px;font-style:italic;text-transform:uppercase;margin:15px 0 4px}.category p{font-size:12px;color:#aaa;margin:0}.cat-bottom{display:flex;align-items:end;justify-content:space-between}.circle-arrow{border:1px solid #aaa;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.about-row{display:grid;grid-template-columns:1fr .7fr 1fr;gap:35px;align-items:center}
+.about-row h2,.section-title{font-size:clamp(34px,5vw,60px);line-height:.98;letter-spacing:-.055em;margin:15px 0}
+.about-row p,.section-intro{font-size:14px;line-height:1.7;color:#aaa;max-width:460px}
+.center-logo{min-height:220px;border-left:1px solid #444;border-right:1px solid #444;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.center-logo .mark{width:110px;height:110px}.center-logo strong{font-size:20px;letter-spacing:.28em;font-style:italic}
+.collab-mini h3{font-size:26px;margin:14px 0}.email{display:inline-block;margin-top:12px;color:#ddd;font-size:13px;border-bottom:1px solid #777;padding-bottom:4px}
+.community{background:#f0f0ed;color:#080808}
+.community .kicker{color:#555}.community .section-intro{color:#444}
+.community h2{font-size:clamp(40px,7vw,78px);line-height:.94;letter-spacing:-.07em;max-width:820px;margin:18px 0}
+.community .button{background:#080808;color:#fff;border-color:#080808}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.focus-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.focus-card{border:1px solid #333;border-radius:10px;padding:24px;min-height:120px;background:#0b0b0b}
+.focus-card strong{display:block;font-size:18px;font-style:italic;margin:12px 0 4px}.focus-card span{font-size:12px;color:#aaa}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}
+.contact-grid h2{font-size:clamp(42px,6vw,72px);line-height:.94;letter-spacing:-.06em;margin:16px 0}
+.contact-grid p{color:#aaa;line-height:1.65;font-size:14px;max-width:440px}
+.form{border:1px solid #373737;border-radius:12px;background:#0e0e0e;padding:26px}
+.form label{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#aaa;margin:14px 0 7px}
+.form input,.form select,.form textarea{width:100%;padding:13px;background:#050505;border:1px solid #3a3a3a;color:#fff;border-radius:4px;outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:#eee}.form textarea{min-height:105px;resize:vertical}
+.form button{margin-top:18px;cursor:pointer}.privacy{font-size:11px!important;color:#777!important;margin-top:13px}
+footer{padding:25px 0;color:#8d8d8d;font-size:11px}.foot{display:flex;justify-content:space-between;align-items:center;gap:18px}.foot-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;letter-spacing:.12em;font-style:italic}.foot-brand .mark{width:30px;height:30px}.social{display:flex;gap:18px}.social a:hover{color:#fff}
+@media(max-width:900px){.navlinks{gap:17px}.category-grid{grid-template-columns:repeat(2,1fr)}.about-row{grid-template-columns:1fr 1fr}.center-logo{display:none}.focus{grid-template-columns:1fr}}
+@media(max-width:650px){.wrap{width:calc(100% - 34px)}header{height:68px}.brand{font-size:19px}.mark{width:36px;height:36px}.menu{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#080808;padding:18px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #333}.navlinks.show{display:flex}.navlinks a{padding:9px 0}.nav>.pill{display:none}.hero{min-height:590px}.hero:before{right:-390px;top:40px}.hero:after{right:-340px;top:260px}.hero-inner{padding:80px 0 60px}.hero h1{font-size:clamp(52px,15vw,82px)}.hero-watermark{right:-8%;top:90px;width:75vw}.side-note{display:none}.category-grid{grid-template-columns:1fr 1fr;gap:9px}.category{padding:15px;min-height:150px}.category h3{font-size:15px}.category p{font-size:11px}.about-row{grid-template-columns:1fr;gap:25px}section{padding:68px 0}.focus-cards{gap:9px}.focus-card{padding:16px}.contact-grid{grid-template-columns:1fr;gap:25px}.form{padding:19px}.foot{flex-wrap:wrap}.social{order:3;width:100%}}
+@media(max-width:380px){.category-grid,.focus-cards{grid-template-columns:1fr}.category{min-height:125px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home" aria-label="DOOMSVOLT home">
+<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M10 9h49c25 0 39 14 34 34-5 22-22 35-48 35H30L12 97l10-34H4l13-54zm30 18-8 26h18c12 0 20-6 22-16 2-7-3-10-13-10H40z"/><path fill="#050505" d="m40 44 23-12-11 19h16L37 76l10-20H32z"/></svg>
+<span>DOOMSVOLT</span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#explore">Explore</a><a href="#community">Community</a><a href="#contact">Contact</a></nav>
+<a class="pill" href="#contact">Join the movement&nbsp; →</a><button class="menu" id="menu" aria-label="Toggle menu">MENU</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="side-note">MOVE · EXPLORE · GROW</div>
+<svg class="hero-watermark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M10 9h49c25 0 39 14 34 34-5 22-22 35-48 35H30L12 97l10-34H4l13-54zm30 18-8 26h18c12 0 20-6 22-16 2-7-3-10-13-10H40z"/></svg>
+<div class="wrap hero-inner"><div class="eyebrow">FITNESS · TECHNOLOGY · SPORTS · CURRENT UPDATES</div><h1><span>MOVE IDEAS</span><span>FORWARD.</span></h1><div class="topics">Fitness&nbsp; • &nbsp;Technology&nbsp; • &nbsp;Sports&nbsp; • &nbsp;Current updates</div><p>A platform for everyone who seeks better health, bigger ideas and what’s happening now.</p><div class="actions"><a class="button light" href="#explore">Explore more&nbsp; →</a><a class="button" href="#contact">Collaborate&nbsp; ↗</a></div></div></section>
+<div class="wrap category-grid" id="explore">
+<a class="category" href="#fitness"><div class="cat-icon">▥</div><div class="cat-bottom"><div><h3>Fitness</h3><p>Train. Improve. Grow.</p></div><span class="circle-arrow">↗</span></div></a>
+<a class="category" href="#technology"><div class="cat-icon">⌘</div><div class="cat-bottom"><div><h3>Technology</h3><p>Explore. Innovate. Evolve.</p></div><span class="circle-arrow">↗</span></div></a>
+<a class="category" href="#sports"><div class="cat-icon">♜</div><div class="cat-bottom"><div><h3>Sports</h3><p>Play. Watch. Stay updated.</p></div><span class="circle-arrow">↗</span></div></a>
+<a class="category" href="#updates"><div class="cat-icon">▤</div><div class="cat-bottom"><div><h3>Current updates</h3><p>Be informed. Always.</p></div><span class="circle-arrow">↗</span></div></a>
+</div>
+<section id="about"><div class="wrap about-row">
+<div><div class="kicker">ABOUT DOOMSVOLT</div><h2>More than a brand — it’s a movement.</h2><p>A space where fitness, technology, sports and current updates come together to inspire, inform and connect people with shared interests.</p><a class="button" href="#community">Learn more&nbsp; →</a></div>
+<div class="center-logo"><svg class="mark" viewBox="0 0 100 100"><path fill="#fff" d="M10 9h49c25 0 39 14 34 34-5 22-22 35-48 35H30L12 97l10-34H4l13-54zm30 18-8 26h18c12 0 20-6 22-16 2-7-3-10-13-10H40z"/><path fill="#050505" d="m40 44 23-12-11 19h16L37 76l10-20H32z"/></svg><strong>DOOMSVOLT</strong><span class="kicker">MOVE IDEAS FORWARD.</span></div>
+<div class="collab-mini"><div class="kicker">LET’S COLLABORATE</div><h3>Bring your ideas. Find your people.</h3><p>Have an idea? Want to share content, partner or contribute? Everyone with a positive idea is welcome.</p><a class="button" href="#contact">Contact us&nbsp; →</a><br><a class="email" href="mailto:doomsvoltmedia@gmail.com">✉ &nbsp;doomsvoltmedia@gmail.com</a></div>
+</div></section>
+<section class="community" id="community"><div class="wrap"><div class="kicker">THE DOOMSVOLT COMMUNITY</div><h2>Different interests.<br>One shared energy.</h2><p class="section-intro">Fitness enthusiasts, tech thinkers, sports fans and curious minds — DOOMSVOLT is a place to discover ideas, share perspectives and build something together.</p><a class="button" href="#contact">Join the movement&nbsp; →</a></div></section>
+<section><div class="wrap focus">
+<div><div class="kicker">WHAT WE COVER</div><h2 class="section-title">Explore what<br>moves you.</h2><p class="section-intro">From everyday fitness inspiration to emerging technology, sports conversations and current developments, find a topic that sparks your curiosity.</p></div>
+<div class="focus-cards">
+<div class="focus-card" id="fitness"><div class="cat-icon">▥</div><strong>Fitness</strong><span>Train. Improve. Live better.</span></div>
+<div class="focus-card" id="technology"><div class="cat-icon">⌘</div><strong>Technology</strong><span>Innovate. Stay ahead.</span></div>
+<div class="focus-card" id="sports"><div class="cat-icon">♜</div><strong>Sports</strong><span>Play. Follow. Support.</span></div>
+<div class="focus-card" id="updates"><div class="cat-icon">▤</div><strong>Current updates</strong><span>Be informed. Always.</span></div>
+</div></div></section>
+<section id="contact"><div class="wrap contact-grid">
+<div><div class="kicker">OPEN TO EVERYONE</div><h2>Let’s build<br>together.</h2><p>Have a question, collaboration idea or something worth sharing? Tell us what you’re interested in. We’d love to hear from you.</p><a class="email" href="mailto:doomsvoltmedia@gmail.com">doomsvoltmedia@gmail.com</a></div>
+<form class="form" id="contactForm"><div class="kicker">START A CONVERSATION</div>
+<label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Enter your name">
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="interest">Area of interest</label><select id="interest" name="interest"><option>Fitness</option><option>Technology ideas</option><option>Sports</option><option>Current updates</option><option>Collaboration</option><option>Other</option></select>
+<label for="message">Your message</label><textarea id="message" name="message" required placeholder="Tell us about your idea..."></textarea>
+<button class="button light" type="submit">Send enquiry&nbsp; ↗</button>
+<p class="privacy">When you submit, your email app opens with your message addressed to DOOMSVOLT. This version does not save form details to a website database.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap foot"><a class="foot-brand" href="#home"><svg class="mark" viewBox="0 0 100 100"><path fill="#fff" d="M10 9h49c25 0 39 14 34 34-5 22-22 35-48 35H30L12 97l10-34H4l13-54zm30 18-8 26h18c12 0 20-6 22-16 2-7-3-10-13-10H40z"/></svg> DOOMSVOLT</a><span>MOVE IDEAS FORWARD.</span><div class="social"><a href="#explore">Explore</a><a href="#community">Community</a><a href="mailto:doomsvoltmedia@gmail.com">Email</a></div><span>© <span id="year"></span> DOOMSVOLT. ALL RIGHTS RESERVED.</span></div></footer>
+<script>
+const nav=document.getElementById('navlinks');document.getElementById('menu').addEventListener('click',()=>nav.classList.toggle('show'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('DOOMSVOLT enquiry — '+d.get('interest'));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nInterest: '+d.get('interest')+'\n\nMessage:\n'+d.get('message'));window.location.href='mailto:doomsvoltmedia@gmail.com?subject='+subject+'&body='+body;});
+</script>
+</body></html>
